@@ -1,7 +1,13 @@
+using academico.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+// >>> AQUI É O LUGAR CORRETO PARA REGISTRAR O REPOSITÓRIO <<<
+// Tem que ser SEMPRE antes do builder.Build()
+builder.Services.AddSingleton<IProjetoRepository, ProjetoInMemoryRepository>();
 
 var app = builder.Build();
 
